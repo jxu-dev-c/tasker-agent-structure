@@ -4,7 +4,11 @@
 
 ## The Idea in 30 Seconds
 
-Drop a messy feature request at 9:00 AM. An Orchestrator spins up a board ticket and replies in 13 plain words to make sure it understood you. You say "yes"—and walk away. The Orchestrator writes the spec, tags `@worker`, launches a lightweight watchdog, and **goes to sleep**. Only the Worker can touch code. If it stalls or drifts, the Monitor logs a brief note and tags `@orchestrator` to course-correct—or escalate a real decision to the Supervisor. When the code is ready, `@qa` verifies it independently and either bounces back a one-command repro or clears the ticket. You never wade through hidden agent DMs or 800-word status essays; every handoff lives in one ticket, and every ping to you is hard-capped at 20 words.
+1. Drop a messy feature request at 9:00 AM. 
+2. An Orchestrator spins up a board ticket and replies in 13 plain words to make sure it understood you. You say "yes"—and walk away. 
+3. The Orchestrator writes the spec, tags `@worker`, launches a lightweight watchdog, and **goes to sleep**. Only the Worker can touch code. If it stalls or drifts, the Monitor logs a brief note and tags `@orchestrator` to course-correct—or escalate a real decision to the Supervisor. 
+4. When the code is ready, `@qa` verifies it independently and either bounces back a one-command repro or clears the ticket. 
+5. You never wade through hidden agent DMs or 800-word status essays; every handoff lives in one ticket, and every ping to you is hard-capped at 20 words.
 
 ## Architecture & Flow
 
