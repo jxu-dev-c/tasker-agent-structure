@@ -46,9 +46,9 @@ Long-lived agents should run on models with **high prompt-cache hit rates and lo
 | :--- | :--- | :--- | :--- |
 | **Supervisor** | Watches the whole board, inspects any ticket on demand, single voice to the human | Read-only board & ticket | Crisp, natural communicator ("speaks human") |
 | **Orchestrator** | One per ticket; aligns with human, writes spec, spawns Monitor, sleeps until tagged | Ticket & spawn only | Strong planner + clear communicator |
-| **Worker** | Implements the ticket end-to-end and hands off to QA | **Only role with coding tools & skills** | Persistent, high-cache coding model |
-| **Monitor** | Periodically checks Worker progress; summarizes anomalies and wakes Orchestrator | Read-only status & ticket | Cheap, fast, high-reasoning model |
-| **QA** | Independently tests deliverables; files minimal repro bugs or approves completion | Verification & ticket | Cheap, high-reasoning model (no bedside manner needed) |
+| **Worker** | One per ticket; implements the ticket end-to-end and hands off to QA | **Only role with coding tools & skills** + new-ticket tool | Persistent, high-cache coding model |
+| **Monitor** | One per ticket; periodically checks Worker progress, summarizes anomalies, and wakes Orchestrator | Read-only status & ticket | Cheap, fast, high-reasoning model |
+| **QA** | One per ticket; independently tests deliverables, files minimal repro bugs, or approves completion | Verification & ticket | Cheap, high-reasoning model (no bedside manner needed) |
 
 ## Design Principles
 
@@ -58,6 +58,8 @@ Long-lived agents should run on models with **high prompt-cache hit rates and lo
   - Messages to humans: **≤ 20 words**
   - Agent ticket comments: **≤ 200 words**
 - **Sleep by default, wake on `@mention`.** The Orchestrator doesn't burn tokens polling the Worker. A cheap Monitor watches the run and only wakes the Orchestrator when intervention is actually needed.
+- **Isolate agents to ticket scope.** Never reuse the same agent or context across two separate tickets—each ticket runs its own isolated Orchestrator, Worker, Monitor, and QA (only the read-only Supervisor spans the board).
+- **Log unrelated issues—never fix them.** When a Worker discovers a bug outside its assigned ticket, it must never make extra code changes. Give every Worker a tool to file new tickets instead, backed by a very short prompt in its context—preventing concurrent agents from racing to fix the same issue and colliding on already-solved work.
 - **Build nothing the harness already provides.** Lean on native agent spawning, hooks, sandboxes, and board triggers instead of writing custom orchestration glue.
 
 ## Examples
